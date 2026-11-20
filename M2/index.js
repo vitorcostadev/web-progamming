@@ -2,24 +2,24 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { validateWorkData } = require("./M2/src/shared/workValidation.js");
+const { validateWorkData } = require("./src/shared/workValidation.js");
 
-const root = __dirname;
-const html = fs.readFileSync(path.join(root, "M2/src/public/index.html"), "utf8");
-const css = fs.readFileSync(path.join(root, "M2/src/public/style/style.css"), "utf8");
+const m2Root = __dirname;
+const html = fs.readFileSync(path.join(m2Root, "src/public/index.html"), "utf8");
+const css = fs.readFileSync(path.join(m2Root, "src/public/style/style.css"), "utf8");
 const sharedValidation = fs.readFileSync(
-    path.join(root, "M2/src/shared/workValidation.js"),
+    path.join(m2Root, "src/shared/workValidation.js"),
     "utf8"
 );
 const registerValidator = fs.readFileSync(
-    path.join(root, "M2/src/public/js/registerValidator.js"),
+    path.join(m2Root, "src/public/js/registerValidator.js"),
     "utf8"
 );
 const tableScript = fs.readFileSync(
-    path.join(root, "M2/src/public/js/table.js"),
+    path.join(m2Root, "src/public/js/table.js"),
     "utf8"
 );
-const server = fs.readFileSync(path.join(root, "M2/src/js/server.js"), "utf8");
+const server = fs.readFileSync(path.join(m2Root, "src/js/server.js"), "utf8");
 
 const validWork = {
     work_name: "Mona Lisa",

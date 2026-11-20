@@ -1,0 +1,44 @@
+# Maven build output
+target/
+build/
+.mvn/
+
+# Compiled Java and archives
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.tmp

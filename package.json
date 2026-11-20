@@ -4,12 +4,13 @@
     "express-session": "^1.19.0"
   },
   "name": "web-progamming",
-  "description": "Projeto acadêmico da disciplina de Programação Web, dividido em duas etapas.",
+  "description": "Projeto acadêmico da disciplina de Programação Web, dividido em três etapas.",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
   "devDependencies": {},
   "scripts": {
-    "test": "node index.js",
+    "test": "npm run test:m2",
+    "test:m2": "node M2/index.js",
     "M1": "node M1/src/js/index.js",
     "M2": "node M2/src/js/server.js"
   },

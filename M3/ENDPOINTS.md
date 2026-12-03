@@ -55,6 +55,7 @@ Endpoint que cadastra (upload) um comprovante PDF (`multipart/form-data`, campo 
 
 - `200 OK`: O upload foi feito corretamente.
 - `400 Bad Request`: Arquivo ausente, vazio ou em formato diferente de PDF.
+- `413 Payload Too Large`: O arquivo excede o limite de 5 MB.
 - `404 Not Found`: A dívida não existe.
 
 ## `GET /debts/{id}/receipt`
@@ -62,3 +63,9 @@ Endpoint que retorna o comprovante de pagamento (`application/pdf`) de uma dívi
 
 - `200 OK`: Retorna o comprovante da dívida.
 - `404 Not Found`: A dívida ou o comprovante não existe.
+
+## Cache do frontend
+
+Os dados recebidos pela aplicação web ficam no `localStorage` por até 24 horas
+para permitir a consulta offline. O botão **Limpar cache local** remove esses
+dados antes do prazo, quando necessário.

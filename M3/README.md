@@ -1,112 +1,137 @@
-# Sistema de Gestão de Dívidas
+# M3 — Sistema de Gestão de Dívidas
 
-Aplicação web desenvolvida para a disciplina de Programação Web, composta por um servidor web em Spring Boot e um cliente web independente na pasta que o consome.
+Aplicação web para cadastrar clientes e suas dívidas. A API é feita com
+FastAPI, o frontend usa JavaScript nativo e os dados são persistidos em arquivos
+JSON locais.
 
-## Tecnologias
+## Funcionalidades
 
-- Java 21
-- Spring Boot
-- Spring Data JPA
-- MySQL
+- Cadastro e consulta de clientes, endereços e dívidas por uma API REST.
+- Atualização e exclusão de dívidas.
+- Upload e consulta de comprovantes PDF de até 5 MB.
+- Interface web servida pela própria API.
+- Cache de leitura em `localStorage` por até 24 horas, com opção para limpá-lo.
 
-## Estrutura do Projeto
+## Requisitos
+
+- Python 3.10 ou superior.
+- `pip` e o módulo `venv` do Python.
+- Node.js 22 ou superior, somente para executar os testes JavaScript.
+
+O Node.js não é necessário para iniciar a aplicação. O frontend não possui
+dependências npm.
+
+## Configuração do ambiente
+
+Execute os comandos a partir desta pasta do projeto.
+
+### Linux e macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+### Windows (PowerShell)
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+O ambiente `.venv` é local e não deve ser enviado ao Git. Se a ativação do
+ambiente não estiver disponível, use diretamente o executável dentro de
+`.venv`. Por exemplo, no Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+## Executar a aplicação
+
+No Linux ou macOS, com o ambiente configurado:
+
+```bash
+./run.sh
+```
+
+O script inicia o Uvicorn em `http://127.0.0.1:8080`. Para alterar o endereço
+ou a porta:
+
+```bash
+HOST=127.0.0.1 PORT=8081 ./run.sh
+```
+
+No Windows, inicie o servidor a partir da pasta do projeto:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.server:app --host 127.0.0.1 --port 8080
+```
+
+Endereços locais:
+
+- Interface web: <http://127.0.0.1:8080/>
+- Documentação interativa da API: <http://127.0.0.1:8080/docs>
+- Documentação ReDoc: <http://127.0.0.1:8080/redoc>
+
+Encerre o servidor com `Ctrl+C`.
+
+## Executar os testes
+
+Com `.venv` ativado, rode os testes da API e da persistência:
+
+```bash
+python -m pytest -v
+```
+
+Os testes JavaScript usam o executor nativo do Node.js:
+
+```bash
+node --experimental-default-type=module --test tests/frontend_cache.test.js tests/frontend_validation.test.js
+```
+
+## Validações e dados locais
+
+- O CPF deve conter exatamente 11 caracteres numéricos ASCII. A aplicação não
+  verifica se o CPF existe nem calcula os dígitos verificadores.
+- Os campos obrigatórios e os formatos de e-mail e CEP são validados no cliente
+  e na API.
+- Os comprovantes devem ser enviados em formato PDF e não podem ultrapassar 5 MB.
+- Os dados da API são salvos em `data/data.json`; comprovantes ficam em
+  `data/receipts/`. O diretório `data/` é ignorado pelo Git e pode conter dados
+  pessoais: faça backups seguros e não o publique.
+- Se a API ficar indisponível, a interface pode exibir os dados previamente
+  armazenados no navegador. O cache expira após 24 horas e pode ser removido
+  pelo botão **Limpar cache local**. Criar ou alterar registros exige conexão
+  com o servidor.
+
+## Estrutura principal
 
 ```text
-├── src/          # Servidor HTTP (Spring Boot)
-├── web/          # Cliente Web (index.html, style.css, app.js)
-├── uploads/      # Armazenamento local dos comprovantes em PDF
-└── pom.xml       # Dependências do Maven
+src/
+  api/
+    routers/       # Rotas de clientes e dívidas
+    schemas.py     # Validação e modelos de entrada/saída
+    serializers.py # Conversão entre JSON persistido e respostas da API
+  data.py          # Persistência em JSON
+  server.py        # Criação e configuração da aplicação FastAPI
+web/
+  services/        # Comunicação HTTP com a API
+  storage/         # Cache local
+  ui/              # Renderização e validação dos formulários
+  app.js           # Inicialização e coordenação da interface
+tests/             # Testes Python e JavaScript
+ENDPOINTS.md       # Referência dos endpoints
+requirements.txt   # Dependências Python
+run.sh             # Inicialização do servidor em Linux/macOS
 ```
 
-## Como Executar
-
-### 1. Servidor Web
-
-Configure o usuário e a senha do MySQL em `src/main/resources/application.properties`:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/nome_do_banco?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=sua_senha
-```
-
-Inicie o servidor na porta `8080`:
-
-```bash
-mvn spring-boot:run
-```
-
-### 2. Cliente Web
-
-Abra o arquivo `web/index.html` em qualquer navegador para acessar a interface web.
-
-## Endpoints
-
-## `POST /clients`
-Endpoint que cadastra um novo cliente (e endereço opcional).
-
-- `201 Created`: Cliente cadastrado com sucesso.
-- `400 Bad Request`: Dados obrigatórios ausentes ou inválidos.
-- `409 Conflict`: CPF ou e-mail já cadastrado.
-
-## `GET /clients`
-Retorna todos os clientes cadastrados.
-
-- `200 OK`: Lista de clientes retornada com sucesso.
-
-## `GET /clients/{clientId}`
-Consulta os dados de um cliente específico.
-
-- `200 OK`: Dados do cliente retornados.
-- `404 Not Found`: O cliente não existe.
-
-## `POST /clients/{clientId}/debts`
-Endpoint que cadastra uma dívida vinculada a um cliente existente.
-
-- `201 Created`: A dívida foi cadastrada no cliente.
-- `400 Bad Request`: Dados da dívida inválidos.
-- `404 Not Found`: O cliente não existe.
-
-## `GET /clients/{clientId}/debts`
-Endpoint para realizar a consulta das dívidas de um determinado cliente.
-
-- `200 OK`: Retorna as dívidas do cliente (retorna `[]` caso não possua dívidas).
-- `404 Not Found`: O cliente não existe.
-
-## `GET /debts/{id}`
-Endpoint que consulta os dados (JSON) de uma dívida específica.
-
-- `200 OK`: Retorna os dados da dívida.
-- `404 Not Found`: A dívida não existe.
-
-## `PATCH /debts/{id}`
-Endpoint que atualiza parcialmente uma dívida (ex.: status de `PENDING` para `PAID`).
-
-- `200 OK`: A atualização foi feita corretamente.
-- `400 Bad Request`: Dados de atualização inválidos.
-- `404 Not Found`: A dívida não existe.
-
-## `DELETE /debts/{id}`
-Endpoint que deleta uma dívida existente.
-
-- `204 No Content`: A dívida foi deletada.
-- `404 Not Found`: A dívida não existe.
-
-## `POST /debts/{id}/receipt`
-Endpoint que cadastra (upload) um comprovante PDF (`multipart/form-data`, campo `file`) a uma dívida existente.
-
-- `200 OK`: O upload foi feito corretamente.
-- `400 Bad Request`: Arquivo ausente, vazio ou em formato diferente de PDF.
-- `404 Not Found`: A dívida não existe.
-
-## `GET /debts/{id}/receipt`
-Endpoint que retorna o comprovante de pagamento (`application/pdf`) de uma dívida.
-
-- `200 OK`: Retorna o comprovante da dívida.
-- `404 Not Found`: A dívida ou o comprovante não existe.
-## Testes
-
-Para executar a suíte de testes automatizados:
-```bash
-mvn test
-```
+Para detalhes sobre os endpoints, formatos de requisição e respostas, consulte
+[ENDPOINTS.md](ENDPOINTS.md).

@@ -20,7 +20,7 @@
         </label>
         <label>
             CPF *
-            <input type="text" id="cpf" required maxlength="11" placeholder="12345678901" />
+            <input type="text" id="cpf" required maxlength="11" placeholder="52998224725" />
         </label>
         <label class="full">
             E-mail *
@@ -69,6 +69,12 @@
         <button type="submit" class="btn-primary full">Cadastrar Dívida</button>
     </form>
 
+    <div class="cache-actions">
+        <button type="button" id="clearCacheButton" class="btn-secondary">
+            Limpar cache
+        </button>
+    </div>
+
     <h2>Dívidas Cadastradas</h2>
     <div class="table-wrapper">
         <table>
@@ -89,6 +95,6 @@
     </div>
 </main>
 
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

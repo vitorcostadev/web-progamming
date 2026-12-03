@@ -1,0 +1,4 @@
+fastapi[standard]>=0.115.0,<0.166.0
+pydantic>=2.9.0,<3.0.0
+pytest
+uvicorn

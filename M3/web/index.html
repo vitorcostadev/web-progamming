@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão de Dívidas</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="container">
+    <h1>Cadastro de Dívidas</h1>
+    <div id="statusBanner" class="banner online">Conectado ao servidor</div>
+    <div id="errorBox" class="banner error"></div>
+
+    <form id="debtForm" novalidate>
+        <div class="section-title full">Dados do Cliente (Obrigatórios)</div>
+        <label>
+            Nome *
+            <input type="text" id="name" required maxlength="100" />
+        </label>
+        <label>
+            CPF *
+            <input type="text" id="cpf" required maxlength="11" placeholder="52998224725" />
+        </label>
+        <label class="full">
+            E-mail *
+            <input type="email" id="email" required maxlength="150" />
+        </label>
+
+        <div class="section-title full">Endereço</div>
+        <label>
+            CEP
+            <input type="text" id="zipcode" maxlength="8" placeholder="88000000" />
+        </label>
+        <label>
+            Número da Casa/Apto
+            <input type="text" id="houseNumber" maxlength="10" />
+        </label>
+        <label class="full">
+            Complemento
+            <input type="text" id="complement" maxlength="100" />
+        </label>
+
+        <div class="section-title full">Dados da Dívida</div>
+        <label>
+            Valor (R$) *
+            <input type="number" id="amount" step="0.01" min="0.01" required />
+        </label>
+        <label>
+            Situação *
+            <select id="status" required>
+                <option value="PENDING">Pendente</option>
+                <option value="PAID">Pago</option>
+            </select>
+        </label>
+        <label class="full">
+            Descrição *
+            <input type="text" id="description" required maxlength="255" />
+        </label>
+        <label>
+            Número do Processo
+            <input type="text" id="lawsuitNumber" maxlength="25" />
+        </label>
+        <label>
+            Comprovante PDF
+            <input type="file" id="receiptFile" accept="application/pdf" />
+        </label>
+
+        <button type="submit" class="btn-primary full">Cadastrar Dívida</button>
+    </form>
+
+    <div class="cache-actions">
+        <button type="button" id="clearCacheButton" class="btn-secondary">
+            Limpar cache
+        </button>
+    </div>
+
+    <h2>Dívidas Cadastradas</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>CPF</th>
+                <th>Objeto</th>
+                <th>Valor</th>
+                <th>Situação</th>
+                <th>Processo</th>
+                <th>Comprovante</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody id="debtsTableBody"></tbody>
+        </table>
+    </div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
